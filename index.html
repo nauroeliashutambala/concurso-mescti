@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="description" content="Plataforma de preparação para concursos públicos em Angola. Estude, pratique e avalie os seus conhecimentos.">
+
+<title>Concurso Pro | Plataforma de Estudos</title>
+
+<link rel="icon" href="assets/favicon.svg">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<link href="css/style.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="bi bi-mortarboard-fill"></i>
+        </div>
+
+        <div>
+            <h4>CONCURSO<span>PRO</span></h4>
+            <small>ACADEMIA DE PREPARAÇÃO</small>
+        </div>
+    </div>
+
+    <div class="sidebar-label">MENU PRINCIPAL</div>
+
+    <nav class="navigation">
+
+        <button class="nav-item active" data-page="dashboard">
+            <i class="bi bi-grid-1x2"></i>
+            Dashboard
+        </button>
+
+        <button class="nav-item" data-page="studies">
+            <i class="bi bi-book"></i>
+            Disciplinas
+        </button>
+
+        <button class="nav-item" data-page="exams">
+            <i class="bi bi-file-earmark-check"></i>
+            Provas e simulados
+        </button>
+
+        <button class="nav-item" data-page="flashcards">
+            <i class="bi bi-layers"></i>
+            Flashcards
+        </button>
+
+        <button class="nav-item" data-page="history">
+            <i class="bi bi-clock-history"></i>
+            Histórico
+        </button>
+
+        <button class="nav-item" data-page="library">
+            <i class="bi bi-folder2-open"></i>
+            Biblioteca
+        </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <div class="sidebar-label">SISTEMA</div>
+
+        <button class="nav-item" id="themeBtn">
+            <i class="bi bi-moon-stars"></i>
+            Mudar aparência
+        </button>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            Sistema operacional
+            <small>CONCURSO PRO v1.0</small>
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- CONTEÚDO PRINCIPAL -->
+
+<main class="main">
+
+    <header class="topbar">
+
+        <button class="menu-btn" id="menuBtn">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <div class="breadcrumb">
+            Academia <span>/</span> <strong id="pageTitle">Dashboard</strong>
+        </div>
+
+        <div class="top-actions">
+
+            <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input type="search" id="globalSearch" placeholder="Pesquisar conteúdos...">
+            </div>
+
+            <button class="icon-btn" id="notificationBtn">
+                <i class="bi bi-bell"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- DASHBOARD -->
+
+    <section class="page active" id="dashboard">
+
+        <div class="welcome">
+
+            <div>
+                <span class="eyebrow">ACADEMIA DE PREPARAÇÃO</span>
+
+                <h1>O conhecimento é a tua vantagem.</h1>
+
+                <p>
+                    Estuda com método. Pratica com disciplina.
+                    Prepara-te para alcançar os teus objectivos.
+                </p>
+
+                <button class="btn-primary-custom" data-go="studies">
+                    Começar a estudar
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="welcome-decoration">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+
+        </div>
+
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">VISÃO GERAL</span>
+                <h2>O teu desempenho</h2>
+            </div>
+        </div>
+
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="bi bi-book"></i>
+                </div>
+
+                <div>
+                    <span>Disciplinas</span>
+                    <h3 id="statSubjects">7</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+
+                <div>
+                    <span>Temas concluídos</span>
+                    <h3 id="statCompleted">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="bi bi-file-earmark-check"></i>
+                </div>
+
+                <div>
+                    <span>Provas realizadas</span>
+                    <h3 id="statExams">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="bi bi-trophy"></i>
+                </div>
+
+                <div>
+                    <span>Média geral</span>
+                    <h3 id="statAverage">0%</h3>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">APRENDIZAGEM</span>
+                        <h3>Continuar a estudar</h3>
+                    </div>
+
+                    <button class="text-button" data-go="studies">
+                        Ver todas
+                    </button>
+                </div>
+
+                <div id="continueList"></div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">AVALIAÇÃO</span>
+                        <h3>Testa os teus conhecimentos</h3>
+                    </div>
+                </div>
+
+                <div class="exam-highlight">
+
+                    <div class="exam-symbol">
+                        <i class="bi bi-file-earmark-text"></i>
+                    </div>
+
+                    <h4>Simulado geral</h4>
+
+                    <p>
+                        Responde a questões de diferentes disciplinas
+                        e descobre o teu nível de preparação.
+                    </p>
+
+                    <button class="btn-primary-custom w-100" id="dashboardExam">
+                        Iniciar simulado
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="panel mt-4">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">EVOLUÇÃO</span>
+                    <h3>Últimos resultados</h3>
+                </div>
+            </div>
+
+            <div id="dashboardHistory"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DISCIPLINAS -->
+
+    <section class="page" id="studies">
+
+        <div class="page-heading">
+
+            <div>
+                <span class="eyebrow">CENTRO DE APRENDIZAGEM</span>
+                <h1>Disciplinas</h1>
+                <p>Explora as áreas de conhecimento disponíveis.</p>
+            </div>
+
+        </div>
+
+        <div class="filters" id="filters">
+
+            <button class="filter active" data-filter="Todos">Todas</button>
+            <button class="filter" data-filter="Conhecimentos gerais">Conhecimentos gerais</button>
+            <button class="filter" data-filter="Administração Pública">Administração Pública</button>
+            <button class="filter" data-filter="Ensino Superior">Ensino Superior</button>
+            <button class="filter" data-filter="Língua Portuguesa">Português</button>
+            <button class="filter" data-filter="Raciocínio lógico">Raciocínio lógico</button>
+            <button class="filter" data-filter="Informática">Informática</button>
+
+        </div>
+
+        <div class="study-grid" id="studyGrid"></div>
+
+    </section>
+
+
+    <!-- DISCIPLINA INDIVIDUAL -->
+
+    <section class="page" id="subject">
+
+        <button class="back-button" id="backToStudies">
+            <i class="bi bi-arrow-left"></i> Voltar às disciplinas
+        </button>
+
+        <div id="subjectContent"></div>
+
+    </section>
+
+
+    <!-- AULA -->
+
+    <section class="page" id="lesson">
+
+        <button class="back-button" id="backToSubject">
+            <i class="bi bi-arrow-left"></i> Voltar à disciplina
+        </button>
+
+        <div id="lessonContent"></div>
+
+    </section>
+
+
+    <!-- PROVAS -->
+
+    <section class="page" id="exams">
+
+        <div class="page-heading">
+
+            <div>
+                <span class="eyebrow">CENTRO DE AVALIAÇÃO</span>
+                <h1>Provas e simulados</h1>
+                <p>Avalia os teus conhecimentos.</p>
+            </div>
+
+        </div>
+
+        <div class="exam-grid">
+
+            <article class="exam-card">
+                <div class="exam-card-icon purple">
+                    <i class="bi bi-globe"></i>
+                </div>
+
+                <h3>Simulado geral</h3>
+
+                <p>Questões de todas as disciplinas.</p>
+
+                <span>20 questões</span>
+
+                <button class="btn-primary-custom start-exam" data-exam="geral">
+                    Começar prova
+                </button>
+            </article>
+
+
+            <article class="exam-card">
+                <div class="exam-card-icon green">
+                    <i class="bi bi-pc-display"></i>
+                </div>
+
+                <h3>Informática</h3>
+
+                <p>Hardware, software, redes e programação.</p>
+
+                <span>10 questões</span>
+
+                <button class="btn-primary-custom start-exam" data-exam="informatica">
+                    Começar prova
+                </button>
+            </article>
+
+
+            <article class="exam-card">
+                <div class="exam-card-icon orange">
+                    <i class="bi bi-bank"></i>
+                </div>
+
+                <h3>Administração Pública</h3>
+
+                <p>Legislação, ética e procedimentos.</p>
+
+                <span>10 questões</span>
+
+                <button class="btn-primary-custom start-exam" data-exam="administracao">
+                    Começar prova
+                </button>
+            </article>
+
+
+            <article class="exam-card">
+                <div class="exam-card-icon blue">
+                    <i class="bi bi-calculator"></i>
+                </div>
+
+                <h3>Raciocínio lógico</h3>
+
+                <p>Lógica, matemática e interpretação.</p>
+
+                <span>10 questões</span>
+
+                <button class="btn-primary-custom start-exam" data-exam="logica">
+                    Começar prova
+                </button>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- FLASHCARDS -->
+
+    <section class="page" id="flashcards">
+
+        <div class="page-heading">
+            <div>
+                <span class="eyebrow">MEMORIZAÇÃO</span>
+                <h1>Flashcards</h1>
+                <p>Memoriza conceitos através de cartões interactivos.</p>
+            </div>
+        </div>
+
+        <div class="flashcard-container">
+
+            <div class="flashcard" id="flashcard">
+
+                <div class="flashcard-inner">
+
+                    <div class="flashcard-front">
+                        <span>PERGUNTA</span>
+                        <h2 id="flashQuestion">O que é um computador?</h2>
+                        <small>Clica para revelar a resposta</small>
+                    </div>
+
+                    <div class="flashcard-back">
+                        <span>RESPOSTA</span>
+                        <h2 id="flashAnswer">É uma máquina electrónica que processa dados.</h2>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="flash-controls">
+
+                <button class="btn-outline-custom" id="flashPrevious">
+                    <i class="bi bi-arrow-left"></i> Anterior
+                </button>
+
+                <span id="flashCounter">1 / 10</span>
+
+                <button class="btn-primary-custom" id="flashNext">
+                    Próximo <i class="bi bi-arrow-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HISTÓRICO -->
+
+    <section class="page" id="history">
+
+        <div class="page-heading">
+            <div>
+                <span class="eyebrow">DESEMPENHO</span>
+                <h1>Histórico de avaliações</h1>
+                <p>Acompanha os teus resultados anteriores.</p>
+            </div>
+        </div>
+
+        <div class="panel">
+
+            <div class="table-responsive">
+
+                <table class="table custom-table">
+
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Prova</th>
+                            <th>Acertos</th>
+                            <th>Resultado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BIBLIOTECA -->
+
+    <section class="page" id="library">
+
+        <div class="page-heading">
+            <div>
+                <span class="eyebrow">MATERIAIS DE APOIO</span>
+                <h1>Biblioteca digital</h1>
+                <p>Organiza os teus materiais de estudo.</p>
+            </div>
+        </div>
+
+        <div class="panel">
+
+            <div class="library-upload">
+
+                <i class="bi bi-cloud-arrow-up"></i>
+
+                <h3>Adicionar material de estudo</h3>
+
+                <p>Selecciona ficheiros PDF do teu computador.</p>
+
+                <input type="file" id="pdfInput" accept=".pdf" multiple>
+
+                <label for="pdfInput" class="btn-primary-custom">
+                    Seleccionar PDFs
+                </label>
+
+            </div>
+
+            <div id="pdfList" class="pdf-list"></div>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+</div>
+
+
+<!-- MODAL DE PROVA -->
+
+<div class="quiz-modal" id="quizModal" aria-hidden="true">
+
+    <div class="quiz-window">
+
+        <div class="quiz-header">
+
+            <div>
+                <span class="eyebrow">AVALIAÇÃO</span>
+                <h3 id="quizTitle">Simulado</h3>
+            </div>
+
+            <button id="closeQuiz">
+                <i class="bi bi-x-lg"></i>
+            </button>
+
+        </div>
+
+        <div class="quiz-progress">
+            <div id="quizProgress"></div>
+        </div>
+
+        <div class="quiz-info">
+            <span id="quizCounter">Questão 1</span>
+            <span id="quizTimer">00:00</span>
+        </div>
+
+        <div id="quizContent"></div>
+
+    </div>
+
+</div>
+
+
+<div id="toast" class="toast-message"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
