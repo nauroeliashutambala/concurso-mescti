@@ -672,11 +672,88 @@
 
 <div id="toast" class="toast-message"></div>
 
+<div class="modal fade" id="installModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-dark text-light border-secondary">
+      <div class="modal-header border-secondary">
+        <h5 class="modal-title">Instalar Simulado MESCTI</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img src="/icons/android-chrome-192x192.png" alt="Simulado MESCTI" width="64" height="64" class="mb-3 rounded-3" />
+        <p class="mb-0" id="installModalText">
+          Deseja instalar o Simulado MESCTI no seu dispositivo para acesso rápido e estudo offline?
+        </p>
+      </div>
+      <div class="modal-footer border-secondary justify-content-center">
+        <button type="button" class="btn btn-primary w-100" id="confirmInstallBtn">
+          Instalar agora
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  (() => {
+    let deferredPrompt = null;
+    const modalEl = document.getElementById("installModal");
+    const confirmBtn = document.getElementById("confirmInstallBtn");
+    const textEl = document.getElementById("installModalText");
+
+    if (!modalEl || !confirmBtn) return;
+    const installModal = new bootstrap.Modal(modalEl);
+
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    window.addEventListener("load", () => {
+      if (isStandalone) return;
+
+      if (isIos && textEl) {
+        textEl.textContent =
+          "No Safari, toque em Partilhar e depois em 'Adicionar ao Ecrã Principal' para instalar o Simulado MESCTI.";
+      }
+
+      installModal.show();
+    });
+
+    confirmBtn.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installModal.hide();
+        return;
+      }
+
+      if (isIos && textEl) {
+        textEl.textContent =
+          "Use o menu Partilhar do Safari → 'Adicionar ao Ecrã Principal'.";
+      } else {
+        installModal.hide();
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      installModal.hide();
+    });
+  })();
+</script>
 
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
-
+<script src="sw.js"></script>
 </body>
 </html>
