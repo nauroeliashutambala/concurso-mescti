@@ -1,22 +1,101 @@
 <!DOCTYPE html>
 <html lang="pt-AO">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SEO Essencial -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Simulado MESCTI — Provas, Flashcards e Guias de Estudo</title>
+  <meta
+    name="description"
+    content="Prepare-se para o concurso MESCTI com simulados interactivos, flashcards aleatórios e guias de estudo em Informática, Administração Pública, Lógica, Português e Constituição."
+  />
+  <meta
+    name="keywords"
+    content="simulado MESCTI, concurso MESCTI, provas MESCTI, flashcards, informática, administração pública, raciocínio lógico, língua portuguesa, Angola"
+  />
+  <meta name="author" content="Nauro Elias Hutambala" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="language" content="pt-AO" />
+  <link rel="canonical" href="https://simulado-mescti.vercel.app/" />
+  <link rel="alternate" hreflang="pt-AO" href="https://simulado-mescti.vercel.app/" />
+  <link rel="alternate" hreflang="x-default" href="https://simulado-mescti.vercel.app/" />
 
-<meta name="description" content="Plataforma de preparação para concursos públicos em Angola. Estude, pratique e avalie os seus conhecimentos.">
+  <!-- PWA / Instalação como App -->
+  <meta name="theme-color" content="#0b0f19" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Simulado MESCTI" />
+  <meta name="application-name" content="Simulado MESCTI" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
 
-<title>Concurso Pro | Plataforma de Estudos</title>
+  <!-- Open Graph (WhatsApp, Facebook, LinkedIn, Instagram) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_AO" />
+  <meta property="og:site_name" content="Simulado MESCTI" />
+  <meta property="og:url" content="https://simulado-mescti.vercel.app/" />
+  <meta property="og:title" content="Simulado MESCTI — Provas, Flashcards e Guias de Estudo" />
+  <meta
+    property="og:description"
+    content="Banco de questões comentadas, flashcards aleatórios e guias abrangentes para treinar para o concurso MESCTI."
+  />
+  <meta property="og:image" content="https://simulado-mescti.vercel.app/og-image.png" />
+  <meta property="og:image:secure_url" content="https://simulado-mescti.vercel.app/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Capa do Simulado MESCTI com provas, flashcards e guias de estudo" />
 
-<link rel="icon" href="assets/favicon.svg">
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://simulado-mescti.vercel.app/" />
+  <meta name="twitter:title" content="Simulado MESCTI — Provas, Flashcards e Guias de Estudo" />
+  <meta
+    name="twitter:description"
+    content="Pratique com simulados interactivos, flashcards e resumos estruturados para o concurso MESCTI."
+  />
+  <meta name="twitter:image" content="https://simulado-mescti.vercel.app/og-image.png" />
+  <meta name="twitter:image:alt" content="Capa do Simulado MESCTI" />
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Dados Estruturados (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://simulado-mescti.vercel.app/#website",
+        "url": "https://simulado-mescti.vercel.app/",
+        "name": "Simulado MESCTI",
+        "inLanguage": "pt-AO",
+        "description": "Plataforma de preparação com simulados, flashcards e guias de estudo para o concurso MESCTI."
+      },
+      {
+        "@type": "EducationalOrganization",
+        "@id": "https://simulado-mescti.vercel.app/#organization",
+        "name": "Simulado MESCTI",
+        "url": "https://simulado-mescti.vercel.app/"
+      },
+      {
+        "@type": "Course",
+        "@id": "https://simulado-mescti.vercel.app/#course",
+        "name": "Preparatório Completo para o Concurso MESCTI",
+        "description": "Guias teóricos, flashcards aleatórios e banco de questões comentadas em Informática, Administração Pública, Lógica, Língua Portuguesa, Conhecimentos Gerais e Ensino Superior.",
+        "provider": {
+          "@id": "https://simulado-mescti.vercel.app/#organization"
+        },
+        "inLanguage": "pt-AO"
+      }
+    ]
+  }
+  </script>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-<link href="css/style.css" rel="stylesheet">
-
+  <!-- Estilos -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
 </head>
 
 <body>
